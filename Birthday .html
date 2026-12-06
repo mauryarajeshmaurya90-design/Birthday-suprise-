@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Birthday Surprise 🎂</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg,#ffd1e5,#e6ccff,#ffe4ef);
+    font-family: Georgia,serif;
+    text-align: center;
+    color: #b83270;
+    overflow-x: hidden;
+}
+
+.container {
+    padding: 35px 15px;
+}
+
+h1 {
+    font-size: clamp(32px,8vw,48px);
+    color: #e75480;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from {text-shadow: 0 0 5px white;}
+    to {text-shadow: 0 0 20px #ff3295;}
+}
+
+.subtitle {
+    font-size: 18px;
+}
+
+.cake {
+    position: relative;
+    width: 230px;
+    height: 220px;
+    margin: 65px auto 20px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%,100% {transform: translateY(0);}
+    50% {transform: translateY(-12px);}
+}
+
+.layer {
+    position: absolute;
+    left: 15px;
+    width: 200px;
+    height: 60px;
+    border-radius: 15px;
+    background: linear-gradient(90deg,#ed76ad,#ffc1dc,#e85b9b);
+    box-shadow: 0 7px 0 #c84d88;
+}
+
+.top {top: 55px;}
+.middle {top: 110px;}
+.bottom {top: 165px;}
+
+.icing {
+    position: absolute;
+    top: 48px;
+    left: 15px;
+    width: 200px;
+    height: 25px;
+    border-radius: 50%;
+    background: #fff0f7;
+    z-index: 2;
+}
+
+.candle {
+    position: absolute;
+    top: 5px;
+    left: 105px;
+    width: 18px;
+    height: 48px;
+    background: repeating-linear-gradient(45deg,white 0 5px,#ff69a6 5px 10px);
+    z-index: 3;
+    border-radius: 5px;
+}
+
+.flame {
+    position: absolute;
+    top: -24px;
+    left: 2px;
+    width: 14px;
+    height: 22px;
+    background: orange;
+    border-radius: 50%;
+    box-shadow: 0 0 18px orange;
+    animation: flicker .5s infinite alternate;
+}
+
+@keyframes flicker {
+    to {transform: scale(.75);}
+}
+
+button {
+    border: none;
+    padding: 13px 23px;
+    margin: 8px;
+    border-radius: 30px;
+    background: linear-gradient(45deg,#ff4f9a,#d64cbb);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px #d77aa7;
+}
+
+button:hover {
+    transform: scale(1.06);
+}
+
+#surprise {
+    display: none;
+    max-width: 400px;
+    margin: 25px auto;
+    padding: 25px;
+    background: #fff7fb;
+    border-radius: 25px;
+    box-shadow: 0 5px 25px #d889b5;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {opacity: 0;transform: scale(.5);}
+    to {opacity: 1;transform: scale(1);}
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 25px;
+    pointer-events: none;
+    animation: floatUp 5s linear forwards;
+    z-index: 10;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.confetti {
+    position: fixed;
+    top: -30px;
+    font-size: 24px;
+    pointer-events: none;
+    z-index: 11;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Happy Birthday! 🎀</h1>
+
+<p class="subtitle">
+A little surprise made with love 💗
+</p>
+
+<div class="cake">
+
+    <div class="candle">
+        <div class="flame" id="flame"></div>
+    </div>
+
+    <div class="layer top"></div>
+    <div class="icing"></div>
+    <div class="layer middle"></div>
+    <div class="layer bottom"></div>
+
+</div>
+
+<h2>Make a Wish! ✨</h2>
+
+<button onclick="blowCandle()">
+Blow the Candle 🕯️
+</button>
+
+<button onclick="showSurprise()">
+Open Surprise 🎁
+</button>
+
+<button onclick="celebrate()">
+Celebrate 🎉
+</button>
+
+<div id="surprise">
+
+    <h2>💖 A Special Message 💖</h2>
+
+    <p>
+    May your life always sparkle with happiness,
+    your heart stay full of love,
+    and your dreams turn into beautiful memories.
+    Keep smiling and stay blessed!
+    </p>
+
+    <h2>Lots of Love! 🌸</h2>
+
+    <div style="font-size:35px">
+    🎂 💗 🦋 🎉
+    </div>
+
+</div>
+
+</div>
+
+<script>
+
+function blowCandle() {
+    document.getElementById("flame").style.display = "none";
+    alert("Wish made! Happy Birthday! 💗");
+}
+
+function showSurprise() {
+
+    document.getElementById("surprise").style.display = "block";
+
+    startHearts();
+
+    document.getElementById("surprise").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+function startHearts() {
+
+    const emojis = ["💗","💕","💖","🌸","🦋"];
+
+    for(let i=0;i<30;i++) {
+
+        let heart = document.createElement("div");
+
+        heart.className = "heart";
+
+        heart.innerHTML =
+        emojis[Math.floor(Math.random()*emojis.length)];
+
+        heart.style.left = Math.random()*100 + "vw";
+
+        heart.style.animationDuration =
+        (3+Math.random()*3) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>heart.remove(),6000);
+
+    }
+}
+
+function celebrate() {
+
+    const emojis = ["🎉","✨","💗","🌸","🎊"];
+
+    for(let i=0;i<50;i++) {
+
+        let confetti = document.createElement("div");
+
+        confetti.className = "confetti";
+
+        confetti.innerHTML =
+        emojis[Math.floor(Math.random()*emojis.length)];
+
+        confetti.style.left = Math.random()*100 + "vw";
+
+        confetti.style.animationDuration =
+        (2+Math.random()*2) + "s";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(()=>confetti.remove(),4500);
+
+    }
+
+    startHearts();
+
+}
+
+</script>
+
+</body>
+</html>
